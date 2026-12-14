@@ -205,38 +205,70 @@ document.addEventListener('keydown', (event) => {
 const params = new URLSearchParams(location.search);
 newRun(params.get('seed') || '7');
 
-// Screenshot stages: real states of this same game, pinned for the
-// dossier cover and panels (also handy for playtesting).
+// Screenshot stages: real mid-encounter states of this same game,
+// pinned for the dossier cover and panels (also handy for
+// playtesting). Each drops you beside a living enemy with HP spent
+// and turns played, so the red danger tiles and the priced choice
+// are what the cover actually shows.
+function standBeside(glyph) {
+  const region = state.world.regions[state.region];
+  const foe = region.enemies.find((e) => e.hp > 0 && e.glyph === glyph)
+    || region.enemies.find((e) => e.hp > 0);
+  if (!foe) return;
+  for (const [ox, oy] of [[-1, 0], [0, -1], [1, 0], [0, 1], [-1, -1], [1, 1]]) {
+    const x = foe.x + ox;
+    const y = foe.y + oy;
+    if (region.grid[y]?.[x] && region.grid[y][x] !== '#'
+        && !region.enemies.some((e) => e.hp > 0 && e.x === x && e.y === y)) {
+      state.x = x;
+      state.y = y;
+      return;
+    }
+  }
+}
+
 window.__stage = (n) => {
   if (n === 1) {
-    newRun('7');
-    state.gear.add('lantern');
-    state.region = 3;
-    state.x = 8;
-    say('Lantern Hollow: the storm lantern opens the dark (%) ahead.');
-  } else if (n === 2) {
+    // Cover: an ordinary encounter at its decision point.
     newRun('7');
     state.gear.add('lantern'); state.gear.add('rope'); state.gear.add('sword');
     state.region = 5;
-    state.x = 12;
     state.hp = 14;
-    say('Scree Fields: wolf lunges, goblin throws — strike, throw, brace or step away?');
+    state.turn = 37;
+    state.stones = 2;
+    standBeside('w');
+    say('Scree Fields: the wolf lunged for 2 — you stand on its red ×.');
+    say('Strike for 5, throw a stone, brace, or step off the red?');
+  } else if (n === 2) {
+    newRun('7');
+    state.gear.add('lantern');
+    state.region = 3;
+    state.hp = 17;
+    state.turn = 18;
+    standBeside('g');
+    say('Lantern Hollow: the storm lantern opens the dark (%) ahead.');
+    say('The goblin throws if you stay in range — gear and ground decide.');
   } else if (n === 3) {
     newRun('7');
     state.gear.add('lantern'); state.gear.add('rope');
     state.gear.add('axe'); state.gear.add('charm'); state.gear.add('sword');
     state.region = 8;
-    state.x = W - 6;
     state.hp = 11;
-    say('Summit Shrine: the quest waits past the last gate.');
+    state.turn = 64;
+    standBeside('s');
+    say('Summit Shrine: every gate behind you, the curse bell (&) ahead.');
+    say('The ward charm in your pack is what lets you ring it silent.');
   } else if (n === 4) {
     newRun('7');
     state.gear.add('lantern'); state.gear.add('rope'); state.gear.add('axe');
+    state.gear.add('charm'); state.gear.add('sword');
     settleQuest();
     state.region = 4;
-    state.x = 10;
     state.hp = 9;
-    say('The way back: storm-changed regions, fresh enemies, exit in region 1.');
+    state.turn = 81;
+    standBeside('w');
+    say('Quest settled — avalanche rewrote the pass behind you.');
+    say('Storm-changed regions and fresh enemies guard the walk home.');
   }
   refreshIntents();
   render(state, els);

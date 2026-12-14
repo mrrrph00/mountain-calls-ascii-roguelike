@@ -20,9 +20,14 @@ pass back to the trailhead. Death ends the run with its outcome shown.
 
 Ordinary encounters are the tactical core: every enemy telegraphs its
 intent (wolf lunges, goblin throws, sprite freezes your tile, raven
-steals stones, the beast charges in a straight line), so each turn is
-a real choice — bump-attack, throw a stone, brace, drink a potion, or
-step away — and the choice changes how the fight ends.
+steals stones, the beast charges in a straight line), and the map
+paints the exact tiles that intent will punish as red × danger tiles
+— the beast's whole charge lane included. A priced choice panel names
+what each option deals, costs and risks this turn, so each turn is a
+real choice — bump-attack, throw a stone, brace, drink a potion, or
+step off the red — and the choice changes how the fight ends. The
+palette is high contrast (gold @, red danger, green doors) so the
+map, quest and gear read at a glance even shrunk.
 
 ## Play
 

@@ -69,6 +69,47 @@ export function intentFor(enemy, state) {
   return 'stalks toward you';
 }
 
+// Telegraphed danger: the exact tiles an enemy will punish if you
+// end your turn on them, computed from the same rules enemyTurn
+// applies. The map paints these red so the choice is visible:
+// step off the red, brace through it, or kill the source first.
+export function dangerTiles(state, region) {
+  const danger = new Map();
+  const mark = (x, y, dmg) => {
+    if (!walkable(region, x, y)) return;
+    const key = `${x},${y}`;
+    danger.set(key, Math.max(danger.get(key) || 0, dmg));
+  };
+  for (const enemy of region.enemies) {
+    if (enemy.hp <= 0) continue;
+    const dx = Math.sign(state.x - enemy.x);
+    const dy = Math.sign(state.y - enemy.y);
+    const dist = Math.abs(state.x - enemy.x) + Math.abs(state.y - enemy.y);
+    if (enemy.glyph === 'B' && (dx === 0 || dy === 0) && dist <= 5 && dist > 1) {
+      // The whole charge lane is red: sidestepping leaves the lane,
+      // and the beast may crash onto the ice beyond you.
+      let x = enemy.x;
+      let y = enemy.y;
+      while (Math.abs(state.x - x) + Math.abs(state.y - y) > 0) {
+        x += dx;
+        y += dy;
+        mark(x, y, enemy.dmg);
+        if (region.grid[y]?.[x] === '#') break;
+      }
+    } else if (enemy.glyph === 'g' && dist <= 4 && dist > 1) {
+      mark(state.x, state.y, 1); // thrown stone finds you here
+    } else if (enemy.glyph === 's' && dist <= 3 && dist > 1) {
+      mark(state.x, state.y, 0); // your tile freezes under you
+    }
+    // Ending a turn beside any enemy means taking its hit, so the
+    // four tiles around it are danger whatever its other tricks.
+    for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      mark(enemy.x + ox, enemy.y + oy, enemy.dmg);
+    }
+  }
+  return danger;
+}
+
 export function walkable(region, x, y) {
   const cell = region.grid[y]?.[x];
   return cell !== undefined && cell !== '#';

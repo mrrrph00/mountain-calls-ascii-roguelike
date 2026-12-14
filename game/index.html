@@ -4,25 +4,28 @@
 <meta charset="utf-8">
 <title>When the Mountain Calls — ASCII Roguelike</title>
 <style>
-  body { background:#0d1117; color:#c9d1d9; font-family:ui-monospace,Menlo,Consolas,monospace;
-         margin:0; padding:14px 18px; }
-  h1 { font-size:26px; letter-spacing:3px; color:#ffd75e; margin:0 0 6px; }
-  #quest { background:#161b22; border:1px solid #30363d; border-radius:8px;
-           padding:8px 12px; font-size:14px; line-height:1.45; margin-bottom:10px; }
-  .clue { color:#79c0ff; }
-  #layout { display:flex; gap:16px; align-items:flex-start; }
-  #map { font-size:21px; line-height:1.12; letter-spacing:2px; background:#010409;
-         border:1px solid #30363d; border-radius:8px; padding:10px 14px; margin:0; }
-  #side { flex:1; min-width:330px; font-size:14px; line-height:1.55; }
-  #regions { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:8px 12px; }
-  #regions .here { color:#ffd75e; font-weight:bold; }
-  .warn { color:#ff9e64; }
-  #status { background:#161b22; border:1px solid #30363d; border-radius:8px;
-            padding:8px 12px; margin-top:10px; }
-  .tactics { color:#7ee787; margin:6px 0; }
-  .legend { color:#8b949e; font-size:12.5px; margin-top:6px; }
-  #log { margin-top:10px; color:#a5d6a7; font-size:13.5px; line-height:1.5;
-         background:#0a0f14; border:1px solid #21262d; border-radius:8px; padding:8px 12px; }
+  body { background:#05070a; color:#f0f3f6; font-family:ui-monospace,Menlo,Consolas,monospace;
+         margin:0; padding:10px 14px; }
+  h1 { font-size:25px; letter-spacing:3px; color:#ffd75e; margin:0 0 5px; }
+  #quest { background:#10161f; border:1px solid #46586e; border-left:5px solid #ffd75e;
+           border-radius:6px; padding:6px 11px; font-size:14px; line-height:1.4; margin-bottom:8px; }
+  .clue { color:#6fd3ff; }
+  #layout { display:flex; gap:12px; align-items:flex-start; }
+  #map { font-size:23px; line-height:1.14; letter-spacing:2px; background:#000000;
+         border:2px solid #46586e; border-radius:6px; padding:8px 12px; margin:0; }
+  #side { flex:1; min-width:340px; font-size:14px; line-height:1.5; }
+  #regions { background:#10161f; border:1px solid #46586e; border-radius:6px; padding:6px 11px; }
+  #regions .here { color:#111; background:#ffd75e; font-weight:bold; padding:0 3px; }
+  .warn { color:#ffb02e; font-weight:bold; }
+  #status { background:#10161f; border:1px solid #46586e; border-radius:6px;
+            padding:7px 11px; margin-top:8px; }
+  .hpbar { color:#3dff7a; letter-spacing:1px; }
+  .choice { background:#0d2b16; border:1px solid #3dff7a; border-radius:6px;
+            color:#d8ffe2; padding:6px 9px; margin:7px 0; }
+  .danger-x { color:#ff2e4d; font-weight:bold; }
+  .legend { color:#aebdd0; font-size:12.5px; margin-top:6px; }
+  #log { margin-top:8px; color:#b9f6c9; font-size:13.5px; line-height:1.45;
+         background:#070b10; border:1px solid #2c3a4a; border-radius:6px; padding:6px 11px; }
   .end { font-size:17px; font-weight:bold; border-radius:8px; padding:10px 14px; margin-bottom:10px; }
   .end.dead { background:#3d1114; color:#ff7b72; border:1px solid #ff5555; }
   .end.won { background:#0f2d1a; color:#7ee787; border:1px solid #2ea043; }
@@ -42,7 +45,8 @@
   </div>
 </div>
 <div id="help">Keyboard turns: arrows/WASD move or bump-attack · T throw stone · B brace ·
-Q potion · . wait · R new seed. Add ?seed=42 to the URL for a shared pass.
+Q potion · . wait · R new seed. Red × tiles are telegraphed danger — end a turn
+there and the enemy intent lands. Add ?seed=42 to the URL for a shared pass.
 Original ASCII art and code; no external assets.</div>
 <script type="module" src="./src/main.js"></script>
 </body>
